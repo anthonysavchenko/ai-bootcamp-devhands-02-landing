@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callback Desk — Admin</title>
+  <link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script>
+</head>
+<body>
+  <section class="login-view" id="login-view">
+    <form class="login-card" id="login-form">
+      <a class="brand" href="/"><span>N</span> Northline</a>
+      <p class="kicker">Private workspace</p><h1>Welcome back.</h1><p>Sign in to review callback requests.</p>
+      <label>Username<input name="username" autocomplete="username" required value="admin"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error"></p><button type="submit">Sign in <span>→</span></button>
+    </form>
+  </section>
+  <div class="app-view" id="app-view" hidden>
+    <aside>
+      <a class="brand" href="/"><span>N</span> Northline</a>
+      <nav aria-label="Request filters">
+        <p>Workspace</p>
+        <button class="filter active" data-status="all">All requests <b id="count-all">0</b></button>
+        <button class="filter" data-status="new"><i class="dot new"></i>New <b id="count-new">0</b></button>
+        <button class="filter" data-status="in_progress"><i class="dot progress"></i>In progress <b id="count-in_progress">0</b></button>
+        <button class="filter" data-status="closed"><i class="dot closed"></i>Closed <b id="count-closed">0</b></button>
+      </nav>
+      <button class="signout" id="signout">Sign out ↗</button>
+    </aside>
+    <main>
+      <header id="list-header"><div><p class="kicker">Callback desk</p><h1 id="list-title">All requests</h1></div><span id="today"></span></header>
+      <section id="list-view">
+        <div class="request-list" id="request-list"></div>
+        <p class="empty" id="empty" hidden>No requests in this view.</p>
+      </section>
+      <section class="detail-view" id="detail-view" aria-label="Request details" hidden>
+        <button class="back-button" id="back-to-list" type="button">← Back to requests</button>
+        <div id="detail-content"></div>
+      </section>
+    </main>
+  </div>
+</body></html>
